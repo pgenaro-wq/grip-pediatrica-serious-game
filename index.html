@@ -80,7 +80,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .btn {
@@ -501,6 +501,37 @@
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .brand {
+        gap: 10px;
+      }
+      .brand img {
+        height: 36px;
+      }
+      .brand-text h1 {
+        font-size: 1rem;
+      }
+      .brand-text span {
+        font-size: 0.78rem;
+      }
+      .topbar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .topbar-actions .btn {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.88rem;
+        white-space: nowrap;
+      }
+    }
+
     @media print {
       .topbar-actions, .summary-actions, .hud, .kbd-hint, .modal-backdrop { display: none !important; }
       body { background: #fff; }
@@ -520,11 +551,11 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-outline" id="btnAlgoritme">Algoritme resum</button>
+        <button type="button" class="btn btn-outline" id="btnAlgoritme">Algoritme</button>
         <a class="btn btn-secondary"
            href="https://docs.google.com/document/d/1ULDJ3DxJYu2-i-hAVQp_ndtLTLYrwCbJSdlJ0RKD9Io/preview"
            target="_blank" rel="noopener noreferrer">
-          Protocol HUTVC (només lectura) ↗
+          Protocol HUTVC ↗
         </a>
       </div>
     </div>
@@ -827,7 +858,7 @@
             <p class="feedback-body">${escapeHtml(c.explanation)}</p>
             <div class="feedback-actions">
               <a class="btn btn-outline" href="${PROTOCOL_URL}" target="_blank" rel="noopener noreferrer">
-                Revisar al protocol (només lectura) ↗
+                Revisar al protocol ↗
               </a>
               <button type="button" class="btn btn-primary" id="btnNext">${nextLabel}</button>
             </div>
